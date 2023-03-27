@@ -1,0 +1,17 @@
+## 容器配置
+
+* docker-compose.yml中定义了6个docker容器服务：
+    * **nginx**：**8888**，用以访问平台web界面，对外开放。
+    * **rssh**：**3232**，用以接收反弹shell的监听端口，对外开放；同时也是flask容器获取客户端连接的端口，通过内部网络访问。
+    * **redis**：**6379**，用以记录和操作连接的客户端数据，对内开放，flask通过内部网络访问redis。
+    * **flask**：**5000**，提供web服务，对内开放，通过nginx转发。
+    * **shell**：**7681**，提供浏览器中访问的交互终端Shell，使用ttyd获取浏览器shell，对内开放，通过nginx转发。
+    * **memfd**：**7682**，提供浏览器中访问的内存注入Shell，使用ttyd获取浏览器shell，对内开放，通过nginx转发 。
+* docker-compose中通过depends_on定义了容器启动顺序：`redis -> flask -> shell -> memfd -> nginx -> rssh`
+* flask和rssh内部启动逻辑进行了严格的顺序处理，控制flask在redis启动后才启动，rssh在flask启动后再启动，这是为了确保rssh接收反弹shell的webhook请求一定会被flask收到，flask操作的数据一定会在redis中更新。
+    * flask容器没有bash，有nc，所以采用nc监听redis端口的手段确保顺序启动。
+    * rssh容器有bash，没有nc，所以使用wait-for-it.sh脚本确保顺序启动。
+
+## 部署Supershell
+
+[快速构建](https://github.com/tdragon6/Supershell/README.md#快速构建) 中采用默认的配置部署，如果对外的两个端口8888和3232被占用，请修改docker-compose.yml文件中nginx和rssh容器服务的配置，更换端口后启动。
