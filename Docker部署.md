@@ -12,6 +12,8 @@
     * flask容器没有bash，有nc，所以采用nc监听redis端口的手段确保顺序启动。
     * rssh容器有bash，没有nc，所以使用wait-for-it.sh脚本确保顺序启动。
 
+为了方便部署，shell和memfd容器使用ttyd二进制文件直接部署，其他容器均是源镜像或源代码部署。
+
 ## 部署Supershell
 
 [快速构建](https://github.com/tdragon6/Supershell/README.md#快速构建) 中采用默认的配置部署，如果对外的两个端口8888和3232被占用，请修改docker-compose.yml文件中nginx和rssh容器服务的配置，更换端口后启动。
