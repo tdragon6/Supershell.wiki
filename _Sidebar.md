@@ -1,7 +1,10 @@
+* [首页](https://github.com/tdragon6/Supershell/wiki)
+
 ## 开始使用
 
 * [快速使用](https://github.com/tdragon6/Supershell/wiki/快速使用)
 * [注意事项](https://github.com/tdragon6/Supershell/wiki/注意事项)
+* [FAQs](https://github.com/tdragon6/Supershell/wiki/FAQs)
 
 ## Docker
 * [Docker部署](https://github.com/tdragon6/Supershell/wiki/Docker部署)
@@ -22,7 +25,3 @@
 ## 本地功能
 * [Sftp传输](https://github.com/tdragon6/Supershell/wiki/Sftp传输)
 * [端口转发](https://github.com/tdragon6/Supershell/wiki/端口转发)
-
-## 常见问题
-
-* [FAQs](https://github.com/tdragon6/Supershell/wiki/FAQs)
