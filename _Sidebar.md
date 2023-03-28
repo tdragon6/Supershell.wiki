@@ -1,3 +1,5 @@
+# 文档目录
+
 * [首页](https://github.com/tdragon6/Supershell/wiki)
 
 ## 开始使用
