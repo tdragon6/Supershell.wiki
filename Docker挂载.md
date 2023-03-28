@@ -20,8 +20,8 @@ docker-compose.yml文件中每个容器服务都挂载了磁盘卷，保证持�
 * **./volume/rssh/downloads:/downloads**： 文件服务器上传的文件目录，此目录同时挂载在rssh容器中
 
 #### 控制端私钥和公钥
-* **./volume/flask/key**： 第一次启动后，flask会自动生成一对控制端公私钥，用以连接rssh服务，该目录中会生成id_rsa，这个密钥可以保存到本地，用以本地功能中 [Sftp传输](https://github.com/tdragon6/Supershell/wiki/Sftp传输) 和 [端口转发](https://github.com/tdragon6/Supershell/wiki/端口转发)，若需要更新id_rsa，只需删除 **./volume/flask/key/id_rsa** 后重启docker即可。
-* **./volume/flask/authorized_keys**： flask生成密钥对会把公钥写入该文件，会被rssh、shell和memfd同步挂载，作为密钥连接rssh的公钥验证，若需要更新密钥对，这个文件不要删除，请删除上述的id_rsa即可，会重新写入此公钥文件。
+* **./volume/flask/key**： 第一次启动后，flask会自动生成一对控制端公私钥，用以连接rssh服务，该目录中会生成 `id_rsa` ，这个密钥可以保存到本地，用以本地功能中 [Sftp传输](https://github.com/tdragon6/Supershell/wiki/Sftp传输) 和 [端口转发](https://github.com/tdragon6/Supershell/wiki/端口转发)，若需要更新id_rsa，只需删除 **./volume/flask/key/id_rsa** 后重启docker即可， `id_rsa` 会被shell和memfd同步挂载
+* **./volume/flask/authorized_keys**： flask生成密钥对会把公钥写入该文件，会被rssh同步挂载，作为密钥连接rssh的公钥验证，若需要更新密钥对，这个文件不要删除，请删除上述的id_rsa即可，会重新写入此公钥文件。
 
 ### 3、redis
 
