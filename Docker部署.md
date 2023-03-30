@@ -14,6 +14,10 @@
 
 为了方便部署，shell和memfd容器使用ttyd二进制文件直接部署，其他容器均是源镜像或源代码部署。
 
+ttyd二进制文件使用 [https://github.com/tsl0922/ttyd/releases/download/1.7.3/ttyd.x86_64](https://github.com/tsl0922/ttyd/releases/download/1.7.3/ttyd.x86_64) ，md5值与release源代码中 `./ttyd/ttyd` 二进制文件一致，如下所示：
+
+* ttyd md5： `a5d9489f0954ba267a537f7ca6c22949`
+
 ## 部署Supershell
 
 [快速构建](https://github.com/tdragon6/Supershell/README.md#快速构建) 中采用默认的配置部署，如果对外的两个端口8888和3232被占用，请修改docker-compose.yml文件中nginx和rssh容器服务的配置，更换端口后启动。
