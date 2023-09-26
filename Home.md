@@ -2,7 +2,7 @@
 
 开发和测试环境：`Ubuntu 20.04 x86_64` `docker 23.0.1` `docker-compose 1.25.0`
 
-**声明**：文档所有演示截图中的受害者主机采用[谜团靶场](https://mituan.zone/)，部署Supershell服务的VPS主机为临时申请使用，请不要尝试对演示中暴露的任何IP进行攻击，该VPS主机之前与之后的任何行为与本作者无关。
+**声明**：文档所有演示截图中的受害者主机采用[谜团靶场](https://mituan.zone/)和朋友的虚拟机，部署Supershell服务的VPS主机为临时申请使用，请不要尝试对演示中暴露的任何IP进行攻击，该VPS主机之前与之后的任何行为与本作者无关。
 
 Supershell采用docker-compose一键部署，容器启动顺序：`redis -> flask -> shell -> memfd -> nginx -> rssh`
 
