@@ -20,4 +20,4 @@ ttyd二进制文件使用 [https://github.com/tsl0922/ttyd/releases/download/1.7
 
 ## 部署Supershell
 
-[快速构建](https://github.com/tdragon6/Supershell/README.md#快速构建) 中采用默认的配置部署，如果对外的两个端口8888和3232被占用，请修改docker-compose.yml文件中nginx和rssh容器服务的配置，更换端口后启动。
+[快速构建](https://github.com/tdragon6/Supershell/README.md#快速构建) 中采用默认的配置部署，如果对外的两个端口8888和3232被占用，请修改docker-compose.yml文件中nginx和rssh容器服务的配置，更换端口后启动（这里注意是更改ports前一个的端口号，不是expose的端口号，如果更改rssh端口，还需要重新设置修改临时环境变量 `EXTERNAL_ADDRESS` 中的端口号，以便一行命令上线功能可以正常使用）。
