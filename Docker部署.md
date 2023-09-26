@@ -25,3 +25,5 @@ ttyd二进制文件使用 [https://github.com/tsl0922/ttyd/releases/download/1.7
 v2.0.0版本开始可通过远程pull和本地原生两种方式构建镜像
 * `docker-compose.yml` 从云端仓库下载镜像，极速构建，云端镜像构建时基于linux/amd64架构
 * `docker-compose.yml.local` 从本地构建镜像，兼容本地系统架构
+
+**国内主机请配置docker镜像源**
