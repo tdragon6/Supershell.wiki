@@ -8,4 +8,4 @@ sftp命令格式：
 * `3232`： rssh对外暴露的端口
 * `<sessid>`： 客户端列表复制的会话id
 
-![Sftp传输](https://jsd.onmicrosoft.cn/gh/tdragon6/Supershell-oss@main/wiki/sftp-local/sftp-local.png)
+![Sftp传输](https://github.com/tdragon6/Supershell-oss/blob/main/wiki/sftp-local/sftp-local.png)
